@@ -21,6 +21,7 @@ export const ProjectCard = ({
   onToggleBidding,
   onViewDetails,
   onEditProject,   // Admin-only: opens the edit modal for this project
+  isPriority = false,
 }) => {
   const { isAdmin, isDesigner, user } = useAuth();
 
@@ -53,10 +54,17 @@ export const ProjectCard = ({
 
   const imageFiles = (project.referenceFiles || []).filter(isImageFile);
   const primaryImage = imageFiles[0];
+  const optimizeCloudinaryCardImage = (url) => {
+    if (!url || !/res\.cloudinary\.com\/.+\/image\/upload\//i.test(url) || /\.svg(\?|$)/i.test(url)) {
+      return url;
+    }
+    return url.replace('/image/upload/', '/image/upload/f_auto,q_auto,w_800,c_limit/');
+  };
+
   const getPrimaryImageUrl = (file) => {
     if (!file) return null;
-    if (file.url && /^https?:\/\//i.test(file.url)) return file.url;
-    if (file.path && /^https?:\/\//i.test(file.path)) return file.path;
+    if (file.url && /^https?:\/\//i.test(file.url)) return optimizeCloudinaryCardImage(file.url);
+    if (file.path && /^https?:\/\//i.test(file.path)) return optimizeCloudinaryCardImage(file.path);
     if (file.path && file.path.startsWith('/uploads/')) return file.path;
     if (file.path && file.path.startsWith('/api/')) return file.path;
     return file.filename ? api.getFileUrl('references', file.filename) : null;
@@ -98,6 +106,9 @@ export const ProjectCard = ({
               src={primaryImageUrl}
               alt={project.title}
               className="card-media-img"
+              loading={isPriority ? 'eager' : 'lazy'}
+              fetchPriority={isPriority ? 'high' : 'auto'}
+              decoding="async"
               style={{
                 width: '100%',
                 height: '100%',

@@ -533,10 +533,11 @@ export const AdminDashboard = ({ onViewDetails }) => {
         </div>
       ) : (
         <div className="grid-cards">
-          {filteredProjects.map((project) => (
+          {filteredProjects.map((project, index) => (
             <ProjectCard
               key={project._id}
               project={project}
+              isPriority={index < 3}
               onOpenAwardModal={(proj) => setAwardProjectTarget(proj)}
               onToggleBidding={handleToggleBidding}
               onViewDetails={onViewDetails}

@@ -11,11 +11,31 @@ dotenv.config({ path: path.join(__dirname, '.env') });
 dotenv.config({ path: path.join(__dirname, '../.env') });
 
 const app = express();
+let dbConnectionPromise;
+
+const ensureDatabaseConnection = () => {
+  if (!dbConnectionPromise) {
+    dbConnectionPromise = Promise.resolve()
+      .then(() => {
+        validateEnvironment();
+        return connectDB();
+      })
+      .catch((error) => {
+        dbConnectionPromise = null;
+        throw error;
+      });
+  }
+
+  return dbConnectionPromise;
+};
 
 // Logical Area 2: Configure global middleware
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use((req, res, next) => {
+  ensureDatabaseConnection().then(() => next()).catch(next);
+});
 
 // Logical Area 3: Health check endpoint
 app.get('/api/health', async (req, res) => {
@@ -88,11 +108,7 @@ const validateEnvironment = () => {
 // Logical Area 6: Database initialization and server bootstrap
 const startServer = async () => {
   try {
-    // Validate required .env variables — fail fast if missing
-    validateEnvironment();
-
-    // Connect to MongoDB
-    await connectDB();
+    await ensureDatabaseConnection();
 
     const server = app.listen(PORT, () => {
       console.log(`[Server] EVO ART Designer Platform running on port ${PORT}`);
@@ -108,4 +124,4 @@ if (require.main === module) {
   startServer();
 }
 
-module.exports = { app, startServer };
+module.exports = app;

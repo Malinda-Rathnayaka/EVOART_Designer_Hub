@@ -39,11 +39,16 @@ const errorHandler = (err, req, res, next) => {
     }
   }
 
-  res.status(statusCode).json({
+  const response = {
     success: false,
     message,
-    stack: process.env.NODE_ENV === 'production' ? null : err.stack,
-  });
+  };
+
+  if (process.env.NODE_ENV === 'development') {
+    response.stack = err.stack;
+  }
+
+  res.status(statusCode).json(response);
 };
 
 module.exports = { notFound, errorHandler };

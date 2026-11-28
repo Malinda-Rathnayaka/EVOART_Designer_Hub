@@ -50,10 +50,22 @@ export const DesignerDashboard = ({ onViewDetails }) => {
       channel.onmessage = () => refreshUser();
     }
 
-    const intervalId = window.setInterval(() => refreshUser(), 10000);
+    const handleVisibleRefresh = () => {
+      if (document.visibilityState === 'visible') {
+        refreshUser();
+      }
+    };
+
+    const intervalId = window.setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        refreshUser();
+      }
+    }, 60000);
+    document.addEventListener('visibilitychange', handleVisibleRefresh);
     return () => {
       if (channel) channel.close();
       window.clearInterval(intervalId);
+      document.removeEventListener('visibilitychange', handleVisibleRefresh);
     };
   }, [refreshUser]);
 

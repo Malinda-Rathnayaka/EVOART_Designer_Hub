@@ -30,7 +30,7 @@ const ensureDatabaseConnection = () => {
 };
 
 // Logical Area 2: Configure global middleware
-app.use(cors());
+app.use(cors({ maxAge: 86400 })); // Cache CORS preflight OPTIONS responses for 24 hours
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.get('/', (req, res) => {

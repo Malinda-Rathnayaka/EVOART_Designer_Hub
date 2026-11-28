@@ -203,11 +203,23 @@ export const AdminDashboard = ({ onViewDetails }) => {
       }
     };
 
+    const handleVisiblePoll = () => {
+      if (document.visibilityState === 'visible') {
+        pollBidActivity();
+      }
+    };
+
     pollBidActivity();
-    const intervalId = window.setInterval(pollBidActivity, 10000);
+    const intervalId = window.setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        pollBidActivity();
+      }
+    }, 60000);
+    document.addEventListener('visibilitychange', handleVisiblePoll);
     return () => {
       cancelled = true;
       window.clearInterval(intervalId);
+      document.removeEventListener('visibilitychange', handleVisiblePoll);
     };
   }, [showToast]);
 

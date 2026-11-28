@@ -67,10 +67,22 @@ export const DesignerAssignmentsPage = ({ onViewDetails }) => {
       };
     }
 
-    const intervalId = window.setInterval(fetchAssignments, 10000);
+    const handleVisibleRefresh = () => {
+      if (document.visibilityState === 'visible') {
+        fetchAssignments();
+      }
+    };
+
+    const intervalId = window.setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        fetchAssignments();
+      }
+    }, 60000);
+    document.addEventListener('visibilitychange', handleVisibleRefresh);
     return () => {
       if (channel) channel.close();
       window.clearInterval(intervalId);
+      document.removeEventListener('visibilitychange', handleVisibleRefresh);
     };
   }, []);
 

@@ -204,10 +204,11 @@ export const DesignerDashboard = ({ onViewDetails }) => {
         </div>
       ) : (
         <div className="grid-cards">
-          {filtered.map((project) => (
+          {filtered.map((project, index) => (
             <ProjectCard
               key={project._id}
               project={project}
+              isPriority={index < 3}
               onOpenBidModal={handleOpenBidModal}
               onViewDetails={onViewDetails}
             />

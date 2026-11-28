@@ -33,6 +33,13 @@ const ensureDatabaseConnection = () => {
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.get('/', (req, res) => {
+  res.json({
+    status: 'online',
+    service: 'EVO ART Designer Platform API',
+    healthCheck: '/api/health',
+  });
+});
 app.use((req, res, next) => {
   ensureDatabaseConnection().then(() => next()).catch(next);
 });

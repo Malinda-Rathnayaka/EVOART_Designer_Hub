@@ -7,7 +7,7 @@ export const DesignerModal = ({ onClose, onSuccess }) => {
   const { showToast } = useAuth();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('designer123');
+  const [password, setPassword] = useState(''); // Never pre-fill passwords — admin must set an explicit strong password
   const [bio, setBio] = useState('');
   const [skills, setSkills] = useState('Figma, UI/UX, Typography');
   const [submitting, setSubmitting] = useState(false);
@@ -124,11 +124,11 @@ export const DesignerModal = ({ onClose, onSuccess }) => {
               </div>
 
               <div className="form-group">
-                <label className="form-label">Assigned Password *</label>
+                <label className="form-label">Assigned Password * <span style={{fontWeight:400,color:'#595959',fontSize:'12px'}}>(set a strong temporary password)</span></label>
                 <input
                   type="text"
                   className="form-control"
-                  placeholder="Initial password"
+                  placeholder="Enter a strong temporary password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required

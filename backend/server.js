@@ -49,9 +49,9 @@ app.use('/api/files', require('./routes/fileRoutes'));
 app.use(notFound);
 app.use(errorHandler);
 
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT
 
-// Logical Area 5b: Validate essential environment configuration (Zero hardcoding)
+// Logical Area 5b: Validate essential environment configuration 
 const validateEnvironment = () => {
   const missing = [];
 

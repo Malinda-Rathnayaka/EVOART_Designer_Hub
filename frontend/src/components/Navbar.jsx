@@ -1,7 +1,6 @@
 import React from 'react';
 import { useAuth } from '../context/AuthContext';
 import { QuotaBadge } from './QuotaBadge';
-import { ThemeToggle } from './ThemeToggle';
 import {
   Layers,
   FolderKanban,
@@ -112,8 +111,6 @@ export const Navbar = ({ currentTab, onSelectTab, onProfileClick }) => {
               max={user.maxActiveAssignments || 3}
             />
           )}
-
-          <ThemeToggle />
 
           {/* User Profile Pill */}
           {user && (
